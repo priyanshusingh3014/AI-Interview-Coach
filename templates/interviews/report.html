@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="report-hero report-hero-upgraded animate-in">
+    <div>
+        <p class="eyebrow">Performance Report</p>
+        <h1>{{ session.role }}</h1>
+        <p class="hero-copy">{{ session.interview_mode }} mode &middot; {{ session.get_difficulty_display }} round completed on {{ session.created_at|date:"d M Y" }}</p>
+        <div class="report-progress-line" style="--score: {{ session.average_percent }};">
+            <span></span>
+        </div>
+        <div class="report-actions">
+            <button type="button" class="primary-button" data-print-report>Print Report</button>
+            <button type="button" class="ghost-button" data-copy-target="#final-report-text">Copy Roadmap</button>
+        </div>
+    </div>
+    <div class="score-orbit report-orbit" style="--score: {{ session.average_percent }};">
+        <div class="score-core">
+            <strong>{{ session.average_score }}</strong>
+            <span>/10</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-panel animate-in delay-1">
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">Evaluation</p>
+            <h2>Question Feedback</h2>
+        </div>
+    </div>
+
+    <div class="question-score-list">
+        {% for question in session.questions.all %}
+            <article class="question-score-card {{ question.score_class }}">
+                <div class="question-score-top">
+                    <div>
+                        <span class="role-chip">Question {{ forloop.counter }}</span>
+                        <h3>{{ question.question }}</h3>
+                    </div>
+                    <div class="mini-score-orbit" style="--score: {{ question.score_percent }};">
+                        <strong>{{ question.score }}</strong>
+                    </div>
+                </div>
+                <div class="grade-strip compact">
+                    <span class="grade-badge">{{ question.score_label }}</span>
+                    <span>{{ question.score_hint }}</span>
+                </div>
+                <div class="mini-score-bar wide" style="--score: {{ question.score_percent }};"><i></i></div>
+                <div class="report-answer-grid">
+                    <div>
+                        <strong>Your Answer</strong>
+                        <p>{{ question.user_answer }}</p>
+                    </div>
+                    <div>
+                        <strong>Feedback</strong>
+                        <p>{{ question.feedback }}</p>
+                    </div>
+                    <div>
+                        <strong>Better Answer</strong>
+                        <p>{{ question.better_answer }}</p>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-panel report-panel animate-in delay-2">
+    <p class="eyebrow">Final summary</p>
+    <h2>Roadmap</h2>
+    <pre id="final-report-text">{{ session.final_report }}</pre>
+</section>
+{% endblock %}

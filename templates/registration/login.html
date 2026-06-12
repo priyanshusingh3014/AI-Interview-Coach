@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="auth-grid animate-in">
+    <div class="auth-hero">
+        <p class="eyebrow">Practice studio</p>
+        <h1>Sharpen every answer before the real interview.</h1>
+        <p class="hero-copy">Role-based questions, instant scoring, feedback, and a final performance report in one focused workspace.</p>
+
+        <div class="flow-visual">
+            <span>Role</span>
+            <i></i>
+            <span>Question</span>
+            <i></i>
+            <span>Score</span>
+            <i></i>
+            <span>Report</span>
+        </div>
+
+        <div class="auth-feature-grid">
+            <div><strong>25</strong><span>Role tracks</span></div>
+            <div><strong>Live</strong><span>Feedback</span></div>
+            <div><strong>PDF</strong><span>Ready reports</span></div>
+        </div>
+    </div>
+
+    <form method="post" class="form-card auth-card">
+        {% csrf_token %}
+        <p class="eyebrow">Welcome back</p>
+        <h2>Login</h2>
+        <p class="auth-subtitle">Continue your mock interview practice.</p>
+        {{ form.as_p }}
+        <button type="submit" class="primary-button">Login</button>
+        <p class="form-note">New user? <a href="{% url 'register' %}">Create account</a></p>
+    </form>
+</section>
+{% endblock %}

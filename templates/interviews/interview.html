@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="interview-stage animate-in">
+    <div class="interview-top">
+        <div>
+            <p class="eyebrow">{{ session.role }}</p>
+            <h1>Question {{ session.current_question|add:1 }} of {{ session.total_questions }}</h1>
+            <p class="hero-copy">{{ session.interview_mode }} mode · {{ session.get_difficulty_display }} level practice session</p>
+        </div>
+        <div class="score-circle large">{{ session.progress_percent }}%</div>
+    </div>
+
+    <div class="progress-track interview-progress">
+        <span style="width: {{ session.progress_percent }}%"></span>
+    </div>
+
+    <div class="interview-tools">
+        <aside class="coach-checklist">
+            <h3>Answer Structure</h3>
+            <ul>
+                <li>Start with a clear definition.</li>
+                <li>Explain why the concept is useful.</li>
+                <li>Add one practical example.</li>
+                <li>Keep the answer direct and complete.</li>
+            </ul>
+        </aside>
+
+        <aside class="timer-card" data-question-timer="180">
+            <h3>Question Timer</h3>
+            <div class="timer-value">03:00</div>
+            <p class="hero-copy">Use this as practice pressure. Your answer is not auto-submitted.</p>
+        </aside>
+    </div>
+
+    <div class="question-card">
+        <div class="question-label">Current Question</div>
+        <h2>{{ question.question }}</h2>
+
+        <form method="post" class="answer-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <p class="autosave-status" data-autosave-status>Draft autosave is ready.</p>
+            <p class="form-note">Tip: press Ctrl + Enter to submit your answer.</p>
+            <button type="submit" class="primary-button">Submit Answer</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

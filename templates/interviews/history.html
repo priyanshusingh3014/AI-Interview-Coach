@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-header history-hero animate-in">
+    <div>
+        <p class="eyebrow">History</p>
+        <h1>Your interview timeline</h1>
+        <p class="hero-copy">Every completed and active session stays organized here.</p>
+    </div>
+    <a class="primary-button history-new-link" href="{% url 'start_interview' %}">
+        <span class="history-plus" aria-hidden="true">+</span>
+        <span>New Interview</span>
+    </a>
+</section>
+
+<section class="history-summary-grid animate-in delay-1" aria-label="Interview history summary">
+    <article class="history-summary-card total">
+        <span>Total sessions</span>
+        <strong>{{ total_sessions }}</strong>
+    </article>
+    <article class="history-summary-card completed">
+        <span>Completed</span>
+        <strong>{{ completed_sessions }}</strong>
+    </article>
+    <article class="history-summary-card active">
+        <span>In progress</span>
+        <strong>{{ active_sessions }}</strong>
+    </article>
+    <article class="history-summary-card score">
+        <span>Average score</span>
+        <strong>{{ average_score }}/10</strong>
+    </article>
+</section>
+
+<section class="section-panel history-panel animate-in delay-2">
+    <div class="history-panel-head">
+        <div>
+            <p class="eyebrow">Archive</p>
+            <h2>Practice records</h2>
+        </div>
+        <span>{{ total_sessions }} saved session{{ total_sessions|pluralize }}</span>
+    </div>
+
+    <div class="history-toolbar">
+        <label for="history-search">Search sessions</label>
+        <input id="history-search" type="search" placeholder="Search by role, difficulty, date, or score" data-history-search>
+    </div>
+
+    <div class="session-list">
+        {% for session in sessions %}
+            <article class="session-card history-session-card" data-history-item>
+                <div class="session-main">
+                    <span class="role-chip">{{ session.role }}</span>
+                    <h3>{{ session.interview_mode }} &middot; {{ session.get_difficulty_display }} Interview</h3>
+                    <p>{{ session.created_at|date:"d M Y, h:i A" }}</p>
+                    <div class="progress-track">
+                        <span style="width: {{ session.progress_percent }}%"></span>
+                    </div>
+                </div>
+                <div class="history-status {% if session.completed %}is-complete{% else %}is-active{% endif %}">
+                    {% if session.completed %}Completed{% else %}Active{% endif %}
+                </div>
+                <div class="score-circle">{{ session.average_score }}/10</div>
+                {% if session.completed %}
+                    <a class="small-button" href="{% url 'report' session.id %}">View Report</a>
+                {% else %}
+                    <a class="small-button" href="{% url 'interview' session.id %}">Continue</a>
+                {% endif %}
+            </article>
+        {% empty %}
+            <div class="empty-state history-empty-card">
+                <h3>No history found</h3>
+                <p>Your interviews will appear after you start practicing.</p>
+                <a class="primary-button history-new-link" href="{% url 'start_interview' %}">
+                    <span class="history-plus" aria-hidden="true">+</span>
+                    <span>Start First Interview</span>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="empty-state history-empty-card is-hidden" data-history-empty>
+        <h3>No matching sessions</h3>
+        <p>Try searching with a role name like Django, Python, Full Stack, or Data Analyst.</p>
+    </div>
+</section>
+{% endblock %}

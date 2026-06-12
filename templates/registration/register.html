@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="auth-grid animate-in">
+    <div class="auth-hero">
+        <p class="eyebrow">Build confidence</p>
+        <h1>Create your AI interview practice room.</h1>
+        <p class="hero-copy">Prepare for 25 job roles with structured practice sessions, instant scoring, and final performance reports.</p>
+
+        <div class="metric-row">
+            <div><strong>25</strong><span>Roles</span></div>
+            <div><strong>48+</strong><span>Questions</span></div>
+            <div><strong>10</strong><span>Max rounds</span></div>
+        </div>
+
+        <div class="auth-progress-card">
+            <span>Portfolio-ready AI project</span>
+            <strong>Django + Scoring + Reports</strong>
+        </div>
+    </div>
+
+    <form method="post" class="form-card auth-card">
+        {% csrf_token %}
+        <p class="eyebrow">Start now</p>
+        <h2>Register</h2>
+        <p class="auth-subtitle">Create an account and start your first mock interview.</p>
+        {{ form.as_p }}
+        <button type="submit" class="primary-button">Create Account</button>
+        <p class="form-note">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+    </form>
+</section>
+{% endblock %}

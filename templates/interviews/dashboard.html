@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="dashboard-hero animate-in">
+    <div class="hero-content">
+        <p class="eyebrow">Dashboard</p>
+        <h1>Hello {{ user.username }}, your next interview round is ready.</h1>
+        <p class="hero-copy">Pick a role, answer fresh questions, and turn each session into a clean performance report.</p>
+        <div class="hero-actions">
+            <a class="primary-button" href="{% url 'start_interview' %}">Start New Interview</a>
+            <a class="ghost-button" href="{% url 'history' %}">View History</a>
+        </div>
+    </div>
+    <div class="coach-card analytics-card">
+        <div class="analytics-card-head">
+            <div>
+                <span class="pulse-badge">AI Analytics</span>
+                <h2>Performance pulse</h2>
+            </div>
+            <span class="analytics-live-dot" aria-hidden="true"></span>
+        </div>
+
+        <div class="analytics-score-ring" style="--score: {{ average_score|floatformat:0 }}0%;">
+            <div>
+                <strong>{{ average_score }}/10</strong>
+                <span>Average score</span>
+            </div>
+        </div>
+
+        <div class="analytics-bars" aria-label="Dashboard analytics preview">
+            <div>
+                <label>Sessions <span>{{ total_sessions }}</span></label>
+                <i style="--bar: {% widthratio total_sessions 10 100 %}%"></i>
+            </div>
+            <div>
+                <label>Completed <span>{{ completed_sessions }}</span></label>
+                <i style="--bar: {% widthratio completed_sessions 10 100 %}%"></i>
+            </div>
+            <div>
+                <label>Score trend <span>{{ average_score }}/10</span></label>
+                <i style="--bar: {{ average_score|floatformat:0 }}0%"></i>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="stats-grid animate-in delay-1">
+    <div class="stat-card accent-blue">
+        <span>Total Sessions</span>
+        <strong>{{ total_sessions }}</strong>
+    </div>
+    <div class="stat-card accent-green">
+        <span>Completed</span>
+        <strong>{{ completed_sessions }}</strong>
+    </div>
+    <div class="stat-card accent-orange">
+        <span>Average Score</span>
+        <strong>{{ average_score }}/10</strong>
+    </div>
+</section>
+
+<section class="section-panel animate-in delay-2">
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">Recent work</p>
+            <h2>Interview Sessions</h2>
+        </div>
+        <a href="{% url 'history' %}">View all</a>
+    </div>
+
+    <div class="session-list">
+        {% for session in sessions %}
+            <article class="session-card">
+                <div class="session-main">
+                    <span class="role-chip">{{ session.role }}</span>
+                    <h3>{{ session.get_difficulty_display }} Interview</h3>
+                    <p>{{ session.created_at|date:"d M Y, h:i A" }}</p>
+                    <div class="progress-track">
+                        <span style="width: {{ session.progress_percent }}%"></span>
+                    </div>
+                </div>
+                <div class="score-circle">{{ session.average_score }}/10</div>
+                {% if session.completed %}
+                    <a class="small-button" href="{% url 'report' session.id %}">Report</a>
+                {% else %}
+                    <a class="small-button" href="{% url 'interview' session.id %}">Continue</a>
+                {% endif %}
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <h3>No interviews yet</h3>
+                <p>Start your first mock interview and your progress will appear here.</p>
+                <a class="primary-button" href="{% url 'start_interview' %}">Start Interview</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

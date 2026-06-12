@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="split-layout animate-in">
+    <div class="start-copy">
+        <p class="eyebrow">New session</p>
+        <h1>Design your next practice round.</h1>
+        <p class="hero-copy">Choose from 25 career tracks. The system will avoid repeated questions during the same session.</p>
+
+        <div class="role-picker-panel">
+            <div class="role-picker-head">
+                <h2>Role Library</h2>
+                <span>25 tracks</span>
+            </div>
+            <div class="role-grid dynamic-role-grid" data-role-picker></div>
+        </div>
+    </div>
+
+    <form method="post" class="form-card start-card">
+        {% csrf_token %}
+        <p class="eyebrow">Setup</p>
+        <h2>Interview Details</h2>
+        {{ form.non_field_errors }}
+
+        <p>
+            {{ form.role.label_tag }}
+            {{ form.role }}
+            {{ form.role.errors }}
+        </p>
+
+        <div class="mode-select-panel">
+            <label class="mode-select-label">Interview mode</label>
+            <div class="mode-select-grid">
+                {% for radio in form.interview_mode %}
+                    <label class="mode-select-card mode-{{ radio.choice_label|lower }}" for="{{ radio.id_for_label }}">
+                        {{ radio.tag }}
+                        <span class="mode-select-body">
+                            <strong>{{ radio.choice_label }}</strong>
+                        </span>
+                    </label>
+                {% endfor %}
+            </div>
+            {{ form.interview_mode.errors }}
+        </div>
+
+        <p>
+            {{ form.difficulty.label_tag }}
+            {{ form.difficulty }}
+            {{ form.difficulty.errors }}
+        </p>
+
+        <p>
+            {{ form.total_questions.label_tag }}
+            {{ form.total_questions }}
+            {{ form.total_questions.errors }}
+        </p>
+        <button type="submit" class="primary-button">Launch Interview</button>
+    </form>
+</section>
+{% endblock %}

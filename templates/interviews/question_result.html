@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="result-hero result-hero-upgraded animate-in {{ question.score_class }}">
+    <div>
+        <p class="eyebrow">Instant Evaluation</p>
+        <h1>{{ question.score_label }} answer: {{ question.score }}/10</h1>
+        <p class="hero-copy">{{ session.role }} &middot; Question {{ session.current_question }} of {{ session.total_questions }}</p>
+        <div class="grade-strip">
+            <span class="grade-badge">{{ question.score_label }}</span>
+            <span>{{ question.score_hint }}</span>
+        </div>
+    </div>
+    <div class="score-orbit" style="--score: {{ question.score_percent }};">
+        <div class="score-core">
+            <strong>{{ question.score }}</strong>
+            <span>/10</span>
+        </div>
+    </div>
+</section>
+
+<section class="score-dashboard animate-in delay-1">
+    <article class="score-metric-card">
+        <span>Score</span>
+        <strong>{{ question.score }}/10</strong>
+        <div class="mini-score-bar" style="--score: {{ question.score_percent }};"><i></i></div>
+    </article>
+    <article class="score-metric-card warm">
+        <span>Progress</span>
+        <strong>{{ session.current_question }}/{{ session.total_questions }}</strong>
+        <div class="mini-score-bar" style="--score: {{ session.progress_percent }};"><i></i></div>
+    </article>
+    <article class="score-metric-card cool">
+        <span>Session Average</span>
+        <strong>{{ session.average_score }}/10</strong>
+        <div class="mini-score-bar" style="--score: {{ session.average_percent }};"><i></i></div>
+    </article>
+</section>
+
+<section class="result-grid result-grid-upgraded animate-in delay-2">
+    <article class="feedback-card highlight-card answer-review-card">
+        <div class="question-label">Question</div>
+        <h2>{{ question.question }}</h2>
+        <div class="answer-box-preview">
+            <strong>Your Answer</strong>
+            <p>{{ question.user_answer }}</p>
+        </div>
+    </article>
+
+    <article class="feedback-card coach-review-card">
+        <div class="question-label">Coach Feedback</div>
+        <div class="feedback-callout">{{ question.feedback }}</div>
+        <div class="better-answer-box">
+            <strong>Better Answer</strong>
+            <p id="better-answer-text">{{ question.better_answer }}</p>
+            <button type="button" class="ghost-button copy-button" data-copy-target="#better-answer-text">Copy Better Answer</button>
+        </div>
+    </article>
+</section>
+
+<div class="result-actions animate-in delay-2">
+    {% if session.completed %}
+        <a class="primary-button" href="{% url 'report' session.id %}">View Final Report</a>
+    {% else %}
+        <a class="primary-button" href="{% url 'interview' session.id %}">Next Question</a>
+    {% endif %}
+    <a class="ghost-button" href="{% url 'dashboard' %}">Dashboard</a>
+</div>
+{% endblock %}
