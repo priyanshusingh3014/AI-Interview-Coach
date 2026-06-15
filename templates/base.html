@@ -48,6 +48,14 @@
     </div>
 </nav>
 
+{% if messages %}
+<div class="message-stack" role="status" aria-live="polite">
+    {% for message in messages %}
+        <div class="site-message site-message-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
 <main class="page-shell {% block main_class %}{% endblock %}">
     {% block content %}
     {% endblock %}

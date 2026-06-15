@@ -3,9 +3,12 @@
 import os
 import sys
 
+from config.pythonpath import add_local_venv_site_packages
+
 
 def main():
     """Run administrative tasks."""
+    add_local_venv_site_packages()
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
     try:
         from django.core.management import execute_from_command_line

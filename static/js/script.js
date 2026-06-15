@@ -202,6 +202,9 @@ document.querySelectorAll("input[type='password']").forEach((input) => {
 
 const roleSelect = document.querySelector("[data-role-select]");
 const rolePicker = document.querySelector("[data-role-picker]");
+const startForm = document.querySelector("[data-start-form]");
+const launchButton = document.querySelector("[data-launch-button]");
+const roleError = document.querySelector("[data-role-error]");
 
 if (roleSelect && rolePicker) {
     const fieldWrapper = roleSelect.closest("p");
@@ -241,10 +244,34 @@ if (roleSelect && rolePicker) {
         card.addEventListener("click", () => {
             roleSelect.value = roleSelect.value === option.value ? "" : option.value;
             roleSelect.dispatchEvent(new Event("change", { bubbles: true }));
+            if (roleSelect.value && roleError) {
+                roleError.classList.add("is-hidden");
+            }
         });
 
         roleSelect.addEventListener("change", syncSelected);
         rolePicker.appendChild(card);
         syncSelected();
+    });
+}
+
+if (startForm) {
+    startForm.addEventListener("submit", (event) => {
+        if (roleSelect && !roleSelect.value) {
+            event.preventDefault();
+            if (roleError) {
+                roleError.classList.remove("is-hidden");
+            }
+            if (rolePicker) {
+                rolePicker.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            return;
+        }
+
+        if (launchButton) {
+            launchButton.disabled = true;
+            launchButton.textContent = "Launching interview...";
+            launchButton.classList.add("is-loading");
+        }
     });
 }

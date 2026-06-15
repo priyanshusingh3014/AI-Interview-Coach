@@ -238,10 +238,10 @@
             <p>The app separates the interview into focused AI-style stages, so every answer can move from question to scoring to feedback to final report.</p>
         </div>
         <div class="agent-flow">
-            <div><span>01</span><strong>Question Generator</strong><small>Chooses field-focused questions</small></div>
-            <div><span>02</span><strong>Answer Evaluator</strong><small>Checks keywords and clarity</small></div>
-            <div><span>03</span><strong>Feedback Coach</strong><small>Shows missing points</small></div>
-            <div><span>04</span><strong>Score Engine</strong><small>Rates every response</small></div>
+            <div><span>01</span><strong>LLM Question Generator</strong><small>Creates unique role-based questions</small></div>
+            <div><span>02</span><strong>Semantic Evaluator</strong><small>Compares meaning and key concepts</small></div>
+            <div><span>03</span><strong>Feedback Coach</strong><small>Explains gaps and improvements</small></div>
+            <div><span>04</span><strong>Score Engine</strong><small>Rates clarity and completeness</small></div>
             <div><span>05</span><strong>Report Builder</strong><small>Creates the final roadmap</small></div>
         </div>
     </div>
@@ -307,11 +307,6 @@
             </div>
             <div class="report-image-panel">
                 <img src="{% static 'images/ai-report-dashboard.png' %}" alt="AI interview performance report dashboard preview">
-            </div>
-            <div class="report-mini-grid" aria-label="Report summary">
-                <div><strong>10</strong><span>Questions</span></div>
-                <div><strong>3</strong><span>Weak topics</span></div>
-                <div><strong>4</strong><span>Next actions</span></div>
             </div>
             <div class="report-bars">
                 <label>Concept Clarity <span>82%</span></label>
@@ -428,13 +423,12 @@
     </div>
 </section>
 
-<section class="final-cta">
+<section class="final-cta final-cta-text-only">
     <div class="website-inner final-cta-inner">
-        <div>
-            <p class="site-kicker">Ready to practice?</p>
-            <h2>Start your first AI mock interview today.</h2>
-        </div>
-        <a class="primary-button" href="{% url 'register' %}">Start Practicing Free</a>
+        <p class="final-cta-label">Ready to practice?</p>
+        <h2>Start your first AI mock interview today.</h2>
+        <a class="primary-button final-cta-button" href="{% url 'register' %}">Start Practising</a>
     </div>
 </section>
+
 {% endblock %}

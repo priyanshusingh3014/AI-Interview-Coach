@@ -13,10 +13,13 @@
                 <span>25 tracks</span>
             </div>
             <div class="role-grid dynamic-role-grid" data-role-picker></div>
+            <p class="role-picker-error {% if not form.role.errors %}is-hidden{% endif %}" data-role-error>
+                Please select a role before launching the interview.
+            </p>
         </div>
     </div>
 
-    <form method="post" class="form-card start-card">
+    <form method="post" class="form-card start-card" data-start-form novalidate>
         {% csrf_token %}
         <p class="eyebrow">Setup</p>
         <h2>Interview Details</h2>
@@ -54,7 +57,7 @@
             {{ form.total_questions }}
             {{ form.total_questions.errors }}
         </p>
-        <button type="submit" class="primary-button">Launch Interview</button>
+        <button type="submit" class="primary-button" data-launch-button>Launch Interview</button>
     </form>
 </section>
 {% endblock %}

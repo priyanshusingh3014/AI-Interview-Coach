@@ -64,7 +64,7 @@
                 {% if session.completed %}
                     <a class="small-button" href="{% url 'report' session.id %}">View Report</a>
                 {% else %}
-                    <a class="small-button" href="{% url 'interview' session.id %}">Continue</a>
+                    <a class="small-button continue-button" href="{% url 'interview' session.id %}">Continue</a>
                 {% endif %}
             </article>
         {% empty %}

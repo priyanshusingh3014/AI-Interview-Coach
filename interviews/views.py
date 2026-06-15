@@ -3,6 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
+from django.contrib import messages
 from .models import InterviewSession, InterviewQuestion
 from .forms import StartInterviewForm, AnswerForm
 from .ai_service import generate_question, evaluate_answer, generate_final_report
@@ -73,12 +74,16 @@ def interview(request, session_id):
 
     if not current:
         previous_questions = list(session.questions.values_list("question", flat=True))
-        ai_question = generate_question(
-            session.role,
-            session.difficulty,
-            previous_questions,
-            session.interview_mode,
-        )
+        try:
+            ai_question = generate_question(
+                session.role,
+                session.difficulty,
+                previous_questions,
+                session.interview_mode,
+            )
+        except RuntimeError as exc:
+            messages.error(request, str(exc))
+            return redirect("start_interview")
 
         current = InterviewQuestion.objects.create(
             session=session,
